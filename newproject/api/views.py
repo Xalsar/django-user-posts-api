@@ -31,7 +31,7 @@ def user(request, pk):
             return Response(status=status.HTTP_404_NOT_FOUND)
 
     if request.method == "DELETE":
-        user = User.objects.filter(pk=pk)
+        user = User.objects.get(pk=pk)
         user.delete()
         return Response(status=status.HTTP_200_OK)
 
