@@ -22,10 +22,18 @@ def users(request):
 
 @api_view(["DELETE", "PUT"])        
 def user(request, pk):
+    if request.method == "GET":
+        try:
+            user = User.objects.get(pk=pk)
+            serialized_user = UserSerializer(user)
+            return Response(serialized_user.data)
+        except User.DoesNotExist:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+
     if request.method == "DELETE":
         user = User.objects.filter(pk=pk)
         user.delete()
-        return Response(status.HTTP_200_OK)
+        return Response(status=status.HTTP_200_OK)
 
     if request.method == "PUT":
         try:
