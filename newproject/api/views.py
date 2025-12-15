@@ -35,6 +35,8 @@ def user(request, pk):
             if serialized_user.is_valid():
                 serialized_user.save()
                 return Response(serialized_user.data)
+            else:
+                return Response(serialized_user.errors, status=status.HTTP_400_BAD_REQUEST)
         except User.DoesNotExist:
             return Response(status=status.HTTP_404_NOT_FOUND)
         
