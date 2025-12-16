@@ -6,46 +6,29 @@ from rest_framework.request import Request
 from rest_framework import status
 from .models import User
 from .serializer import UserSerializer
+from .use_cases.get_users import GetUsers
+from .use_cases.create_user import CreateUser
+from .use_cases.get_user import GetUser
+from .use_cases.delete_user import DeleteUser
+from .use_cases.update_user import UpdateUser
 
 @api_view(["GET", "POST", "DELETE"])
 def users(request):
     if request.method == "GET":
-        users = User.objects.all()
-        serialized_users = UserSerializer(users, many=True)
-        return Response(serialized_users.data)
+        return GetUsers.execute()
 
     if request.method == "POST":
-        serialized_user = UserSerializer(data=request.data)
-        if serialized_user.is_valid():
-            serialized_user.save()
-            return Response(serialized_user.data)
+        return CreateUser.execute(request.data)
 
 @api_view(["DELETE", "PUT"])        
 def user(request, pk):
     if request.method == "GET":
-        try:
-            user = User.objects.get(pk=pk)
-            serialized_user = UserSerializer(user)
-            return Response(serialized_user.data)
-        except User.DoesNotExist:
-            return Response(status=status.HTTP_404_NOT_FOUND)
+        return GetUser.execute(pk)
 
     if request.method == "DELETE":
-        user = User.objects.get(pk=pk)
-        user.delete()
-        return Response(status=status.HTTP_200_OK)
+        return DeleteUser.execute(pk)
 
     if request.method == "PUT":
-        try:
-            user = User.objects.get(pk=pk)
-
-            serialized_user = UserSerializer(user, data=request.data)
-            if serialized_user.is_valid():
-                serialized_user.save()
-                return Response(serialized_user.data)
-            else:
-                return Response(serialized_user.errors, status=status.HTTP_400_BAD_REQUEST)
-        except User.DoesNotExist:
-            return Response(status=status.HTTP_404_NOT_FOUND)
+        return UpdateUser.execute(pk, request.data)
         
         
