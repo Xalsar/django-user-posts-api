@@ -11,6 +11,7 @@ from .use_cases.create_user import CreateUser
 from .use_cases.get_user import GetUser
 from .use_cases.delete_user import DeleteUser
 from .use_cases.update_user import UpdateUser
+from .use_cases.get_user_posts import GetUserPosts
 
 @api_view(["GET", "POST", "DELETE"])
 def users(request):
@@ -31,4 +32,7 @@ def user(request, pk):
     if request.method == "PUT":
         return UpdateUser.execute(pk, request.data)
         
-        
+@api_view(["GET"])
+def user_posts(request, pk):
+    if request.method == "GET":
+        return GetUserPosts.execute(pk)
