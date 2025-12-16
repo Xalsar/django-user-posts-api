@@ -1,2 +1,4 @@
 django
 djangorestframework
+mypy
+django-stubs[compatible-mypy]
