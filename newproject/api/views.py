@@ -13,6 +13,7 @@ from .use_cases.delete_user import DeleteUser
 from .use_cases.update_user import UpdateUser
 from .use_cases.get_user_posts import GetUserPosts
 from .use_cases.create_user_post import CreateUserPost
+from .use_cases.delete_user_post import DeleteUserPost
 
 @api_view(["GET", "POST", "DELETE"])
 def users(request):
@@ -37,6 +38,12 @@ def user(request, pk):
 def user_posts(request, pk):
     if request.method == "GET":
         return GetUserPosts.execute(pk)
+    
     if request.method == "POST":
         return CreateUserPost.execute(pk, request.data)
+    
+@api_view(["DELETE"])
+def user_post(request, user_pk, post_pk):
+    if request.method == "DELETE":
+        return DeleteUserPost.execute(user_pk, post_pk)
     
