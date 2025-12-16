@@ -22,7 +22,7 @@ def users(request):
     if request.method == "POST":
         return CreateUser.execute(request.data)
 
-@api_view(["DELETE", "PUT"])        
+@api_view(["GET", "DELETE", "PUT"])        
 def user(request, pk):
     if request.method == "GET":
         return GetUser.execute(pk)
